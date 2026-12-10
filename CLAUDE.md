@@ -1,0 +1,3 @@
+- не генерируй тесты
+- генерируй свагер
+- go команда лежит в /Users/alikhan.ondas/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.5.darwin-arm64/bin/go

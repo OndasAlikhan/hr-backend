@@ -1,0 +1,4 @@
+.git
+.env
+*_mock.go
+bin
