@@ -3,16 +3,20 @@ package config
 import "os"
 
 type Config struct {
-	HTTPPort    string
-	PostgresDSN string
-	CronSpec    string
+	HTTPPort         string
+	PostgresDSN      string
+	AuthMode         string
+	KeycloakClientID string
+	KeycloakJWKSURL  string
 }
 
 func Load() Config {
 	return Config{
-		HTTPPort:    env("HTTP_PORT", "8080"),
-		PostgresDSN: env("POSTGRES_DSN", "postgres://postgres:postgres@localhost:5432/hr?sslmode=disable"),
-		CronSpec:    env("CRON_SPEC", "@every 1m"),
+		HTTPPort:         env("HTTP_PORT", "8080"),
+		PostgresDSN:      env("POSTGRES_DSN", "postgres://postgres:postgres@localhost:5432/hr?sslmode=disable"),
+		AuthMode:         env("AUTH_MODE", "demo"),
+		KeycloakClientID: env("KEYCLOAK_CLIENT_ID", "blog-admin"),
+		KeycloakJWKSURL:  env("KEYCLOAK_JWKS_URL", ""),
 	}
 }
 

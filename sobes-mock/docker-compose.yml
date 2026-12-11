@@ -1,0 +1,15 @@
+services:
+  sobes-mock:
+    build: .
+    ports:
+      - '127.0.0.1:4010:4010'
+    environment:
+      MOCK_TOKEN: mock-token
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4010/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3

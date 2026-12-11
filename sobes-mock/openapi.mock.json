@@ -1,0 +1,2454 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Tele2 Space — Sobes mock contract profile",
+    "version": "2.0.0",
+    "description": "Reduced reconstructed mock profile of original HR Swagger and actual wire examples. Not the original full Swagger. Local only. See CONTRACT_DIFF.md."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4010"
+    }
+  ],
+  "paths": {
+    "/hr/vacancies": {
+      "get": {
+        "operationId": "VacanciesController_paginate",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 10
+            }
+          },
+          {
+            "name": "sortField",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "_id"
+            }
+          },
+          {
+            "name": "searchText",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "sortValue",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1",
+                "-1"
+              ],
+              "default": "1"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PUBLISHED",
+                "ARCHIVED",
+                "VERIFICATION",
+                "DRAFT",
+                "APPROVAL",
+                "FARMERS_CREATED"
+              ]
+            }
+          },
+          {
+            "name": "statuses",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PUBLISHED",
+                  "ARCHIVED",
+                  "VERIFICATION",
+                  "DRAFT",
+                  "APPROVAL",
+                  "FARMERS_CREATED"
+                ]
+              }
+            }
+          },
+          {
+            "name": "cityIds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "isBotConfigured",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filialsIds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "departmentsIds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "divisionsIds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "assignedHrUserIds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "X-Mock-Dataset",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "extended"
+              ]
+            }
+          },
+          {
+            "name": "X-Mock-Scenario",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "empty",
+                "sparse-list",
+                "unauthorized",
+                "forbidden",
+                "rate-limit",
+                "server-error",
+                "unavailable",
+                "timeout",
+                "duplicate"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VacanciesPaginateResultDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/hr/vacancies/{id}": {
+      "get": {
+        "operationId": "mockVacancyDetail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Mock-Dataset",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "extended"
+              ]
+            }
+          },
+          {
+            "name": "X-Mock-Scenario",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "empty",
+                "sparse-list",
+                "unauthorized",
+                "forbidden",
+                "rate-limit",
+                "server-error",
+                "unavailable",
+                "timeout",
+                "duplicate"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VacancyDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/hr/categories": {
+      "get": {
+        "operationId": "mockCategories",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 10
+            }
+          },
+          {
+            "name": "sortField",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "_id"
+            }
+          },
+          {
+            "name": "searchText",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "sortValue",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1",
+                "-1"
+              ],
+              "default": "1"
+            }
+          },
+          {
+            "name": "X-Mock-Dataset",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "extended"
+              ]
+            }
+          },
+          {
+            "name": "X-Mock-Scenario",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "empty",
+                "sparse-list",
+                "unauthorized",
+                "forbidden",
+                "rate-limit",
+                "server-error",
+                "unavailable",
+                "timeout",
+                "duplicate"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriesPaginateResultDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/hr/dictionaries/cities": {
+      "get": {
+        "operationId": "mockCities",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 10
+            }
+          },
+          {
+            "name": "sortField",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "_id"
+            }
+          },
+          {
+            "name": "searchText",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "sortValue",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1",
+                "-1"
+              ],
+              "default": "1"
+            }
+          },
+          {
+            "name": "X-Mock-Dataset",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "extended"
+              ]
+            }
+          },
+          {
+            "name": "X-Mock-Scenario",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "empty",
+                "sparse-list",
+                "unauthorized",
+                "forbidden",
+                "rate-limit",
+                "server-error",
+                "unavailable",
+                "timeout",
+                "duplicate"
+              ]
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DCitiesPaginateResultDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/hr/dictionaries/vacancy-categories": {
+      "get": {
+        "operationId": "mockProfessions",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 10
+            }
+          },
+          {
+            "name": "sortField",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "_id"
+            }
+          },
+          {
+            "name": "searchText",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "sortValue",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1",
+                "-1"
+              ],
+              "default": "1"
+            }
+          },
+          {
+            "name": "X-Mock-Dataset",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "extended"
+              ]
+            }
+          },
+          {
+            "name": "X-Mock-Scenario",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "empty",
+                "sparse-list",
+                "unauthorized",
+                "forbidden",
+                "rate-limit",
+                "server-error",
+                "unavailable",
+                "timeout",
+                "duplicate"
+              ]
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DVacancyCategoriesPaginateResultDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/candidate-crmboard/quick-response": {
+      "post": {
+        "operationId": "mockQuickResponse",
+        "parameters": [
+          {
+            "name": "X-Mock-Dataset",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "extended"
+              ]
+            }
+          },
+          {
+            "name": "X-Mock-Scenario",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "empty",
+                "sparse-list",
+                "unauthorized",
+                "forbidden",
+                "rate-limit",
+                "server-error",
+                "unavailable",
+                "timeout",
+                "duplicate"
+              ]
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuickResponseMockResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Mock response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Observed browser request; NOT an official HR Swagger method. Response entirely synthetic.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuickResponseRequestObserved"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "LocalizedNameDto": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "enum": [
+              "ru",
+              "kk",
+              "en",
+              "ky"
+            ]
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "language",
+          "value"
+        ]
+      },
+      "LocalizedNameResponseDto": {
+        "type": "object",
+        "properties": {
+          "ru": {
+            "type": "string"
+          },
+          "kk": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "ky": {
+            "type": "string"
+          }
+        }
+      },
+      "VacancyAssignedUserDto": {
+        "type": "object",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string"
+          },
+          "_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "updatedAt",
+          "id"
+        ]
+      },
+      "DCurrencyDto": {
+        "type": "object",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string"
+          },
+          "_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "localizedNames": {
+            "$ref": "#/components/schemas/LocalizedNameResponseDto"
+          },
+          "code": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "updatedAt",
+          "id",
+          "name",
+          "localizedNames",
+          "code",
+          "symbol"
+        ]
+      },
+      "DRegionDto": {
+        "type": "object",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string"
+          },
+          "_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "localizedNames": {
+            "$ref": "#/components/schemas/LocalizedNameResponseDto"
+          },
+          "phoneCode": {
+            "type": "string"
+          },
+          "countryCode": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "updatedAt",
+          "id",
+          "name",
+          "localizedNames",
+          "phoneCode",
+          "countryCode"
+        ]
+      },
+      "DCityPaginatedDto": {
+        "type": "object",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string"
+          },
+          "_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "longitude": {
+            "type": "number",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "number",
+            "nullable": true
+          },
+          "zoom": {
+            "type": "number",
+            "nullable": true
+          },
+          "regionId": {
+            "type": "string"
+          },
+          "region": {
+            "$ref": "#/components/schemas/DRegionDto"
+          },
+          "localizedNames": {
+            "$ref": "#/components/schemas/LocalizedNameResponseDto"
+          },
+          "isDeleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "createdAt",
+          "updatedAt",
+          "id",
+          "name",
+          "longitude",
+          "latitude",
+          "zoom",
+          "regionId",
+          "region"
+        ]
+      },
+      "CategoriesResponseDto": {
+        "type": "object",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string"
+          },
+          "_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "updatedAt",
+          "id",
+          "name"
+        ]
+      },
+      "DVacancyCategoryPaginatedDto": {
+        "type": "object",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string"
+          },
+          "_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "localizedNames": {
+            "$ref": "#/components/schemas/LocalizedNameResponseDto"
+          },
+          "isDeleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "createdAt",
+          "updatedAt",
+          "id",
+          "name",
+          "localizedNames"
+        ]
+      },
+      "VacancyResponseFormFieldDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "FIRST_NAME",
+              "LAST_NAME",
+              "PHONE",
+              "EMAIL",
+              "BIRTH_DATE",
+              "ONE_OF",
+              "TEXT"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "isEnabled": {
+            "type": "boolean"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "isEnabled"
+        ]
+      },
+      "VacancyDto": {
+        "type": "object",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string"
+          },
+          "_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "cityId": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "descriptionMarked": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "assignedUserId": {
+            "type": "string"
+          },
+          "videoUrl": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "fromHhVacancyId": {
+            "type": "string"
+          },
+          "companyProfileId": {
+            "type": "string"
+          },
+          "currencyCode": {
+            "type": "string"
+          },
+          "regionCode": {
+            "type": "string"
+          },
+          "resumeUploadHint": {
+            "type": "string"
+          },
+          "publishedAt": {
+            "type": "string"
+          },
+          "archivedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "salaryMin": {
+            "type": "number",
+            "nullable": true
+          },
+          "salaryMax": {
+            "type": "number",
+            "nullable": true
+          },
+          "schedule": {
+            "type": "string",
+            "enum": [
+              "FULLDAY",
+              "REMOTE",
+              "FLEXIBLE",
+              "SHIFT",
+              "ROTATIONAL"
+            ]
+          },
+          "employment": {
+            "type": "string",
+            "enum": [
+              "FULL",
+              "PART",
+              "PROJECT",
+              "REMOTE",
+              "PROBATION"
+            ]
+          },
+          "experience": {
+            "type": "string",
+            "enum": [
+              "NOT",
+              "LESS_1",
+              "FROM_1_TO_3",
+              "FROM_3_TO_6",
+              "MORE_6"
+            ]
+          },
+          "salaryType": {
+            "type": "string",
+            "enum": [
+              "GROSS",
+              "NET"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "INTERVIEW_AND_TESTS",
+              "LIVE_AI_INTERVIEW",
+              "AI_CHAT_BOT",
+              "RESPONSE_FORM"
+            ]
+          },
+          "contractType": {
+            "type": "string",
+            "enum": [
+              "PERMANENT",
+              "TEMPORARY",
+              "FIXED_TERM"
+            ],
+            "nullable": true
+          },
+          "workMode": {
+            "type": "object",
+            "nullable": true
+          },
+          "vacancyIdNumber": {
+            "type": "number"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/DCurrencyDto"
+          },
+          "assignedUser": {
+            "$ref": "#/components/schemas/VacancyAssignedUserDto"
+          },
+          "cities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "responseFormFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VacancyResponseFormFieldDto"
+            }
+          },
+          "resumeAllowedFormats": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pdf",
+                "doc",
+                "docx",
+                "rtf"
+              ]
+            }
+          },
+          "executionOrder": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "testTasks",
+                "interviewTasks"
+              ]
+            }
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "companyProfile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "personalDomainName": {
+                "type": "string"
+              }
+            }
+          },
+          "metatags": {
+            "type": "object"
+          },
+          "stats": {
+            "type": "object"
+          },
+          "verificationTiming": {
+            "type": "string",
+            "enum": [
+              "AFTER_INTERVIEW",
+              "BEFORE_INTERVIEW"
+            ]
+          },
+          "verificationMethod": {
+            "type": "string",
+            "enum": [
+              "STANDARD",
+              "TELEGRAM"
+            ]
+          },
+          "testsRandomCount": {
+            "type": "number",
+            "nullable": true
+          },
+          "localizedNames": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalizedNameDto"
+            }
+          },
+          "localizedAddresses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalizedNameDto"
+            }
+          },
+          "localizedDescriptionsMarked": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalizedNameDto"
+            }
+          },
+          "citiesIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "categoriesIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hhVacanciesIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "isHidden": {
+            "type": "boolean"
+          },
+          "isDeleted": {
+            "type": "boolean"
+          },
+          "forStudents": {
+            "type": "boolean"
+          },
+          "isBotEnabled": {
+            "type": "boolean"
+          },
+          "isCombinedInterview": {
+            "type": "boolean"
+          },
+          "isCombinedInterviewAutoSecondStageInvitation": {
+            "type": "boolean"
+          },
+          "isResponseFormEnabled": {
+            "type": "boolean"
+          },
+          "isAnonymousInterview": {
+            "type": "boolean"
+          },
+          "isResumeRequestEnabled": {
+            "type": "boolean"
+          },
+          "isResumeRequired": {
+            "type": "boolean"
+          },
+          "isRequireIin": {
+            "type": "boolean"
+          },
+          "isResponseFormRefillAllowed": {
+            "type": "boolean"
+          },
+          "withoutScoring": {
+            "type": "boolean"
+          },
+          "isInterviewTimeRestricted": {
+            "type": "boolean"
+          },
+          "isTestResultsShownToCandidate": {
+            "type": "boolean"
+          },
+          "audioInterviewRequireResume": {
+            "type": "boolean"
+          },
+          "responses": {
+            "type": "number"
+          },
+          "views": {
+            "type": "number"
+          },
+          "waitingResponsesCount": {
+            "type": "number"
+          },
+          "responsesWithWaitingCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "createdAt",
+          "updatedAt",
+          "id",
+          "name",
+          "address",
+          "schedule",
+          "employment",
+          "status",
+          "experience",
+          "salaryType",
+          "vacancyIdNumber",
+          "currencyCode",
+          "type"
+        ]
+      },
+      "PaginatedVacancysDto": {
+        "type": "object",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string"
+          },
+          "_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "cityId": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "descriptionMarked": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "assignedUserId": {
+            "type": "string"
+          },
+          "videoUrl": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "fromHhVacancyId": {
+            "type": "string"
+          },
+          "companyProfileId": {
+            "type": "string"
+          },
+          "currencyCode": {
+            "type": "string"
+          },
+          "regionCode": {
+            "type": "string"
+          },
+          "resumeUploadHint": {
+            "type": "string"
+          },
+          "publishedAt": {
+            "type": "string"
+          },
+          "archivedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "salaryMin": {
+            "type": "number",
+            "nullable": true
+          },
+          "salaryMax": {
+            "type": "number",
+            "nullable": true
+          },
+          "schedule": {
+            "type": "string",
+            "enum": [
+              "FULLDAY",
+              "REMOTE",
+              "FLEXIBLE",
+              "SHIFT",
+              "ROTATIONAL"
+            ]
+          },
+          "employment": {
+            "type": "string",
+            "enum": [
+              "FULL",
+              "PART",
+              "PROJECT",
+              "REMOTE",
+              "PROBATION"
+            ]
+          },
+          "experience": {
+            "type": "string",
+            "enum": [
+              "NOT",
+              "LESS_1",
+              "FROM_1_TO_3",
+              "FROM_3_TO_6",
+              "MORE_6"
+            ]
+          },
+          "salaryType": {
+            "type": "string",
+            "enum": [
+              "GROSS",
+              "NET"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "INTERVIEW_AND_TESTS",
+              "LIVE_AI_INTERVIEW",
+              "AI_CHAT_BOT",
+              "RESPONSE_FORM"
+            ]
+          },
+          "contractType": {
+            "type": "string",
+            "enum": [
+              "PERMANENT",
+              "TEMPORARY",
+              "FIXED_TERM"
+            ],
+            "nullable": true
+          },
+          "workMode": {
+            "type": "object",
+            "nullable": true
+          },
+          "vacancyIdNumber": {
+            "type": "number"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/DCurrencyDto"
+          },
+          "assignedUser": {
+            "$ref": "#/components/schemas/VacancyAssignedUserDto"
+          },
+          "cities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "responseFormFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VacancyResponseFormFieldDto"
+            }
+          },
+          "resumeAllowedFormats": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pdf",
+                "doc",
+                "docx",
+                "rtf"
+              ]
+            }
+          },
+          "executionOrder": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "testTasks",
+                "interviewTasks"
+              ]
+            }
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "companyProfile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "personalDomainName": {
+                "type": "string"
+              }
+            }
+          },
+          "metatags": {
+            "type": "object"
+          },
+          "stats": {
+            "type": "object"
+          },
+          "verificationTiming": {
+            "type": "string",
+            "enum": [
+              "AFTER_INTERVIEW",
+              "BEFORE_INTERVIEW"
+            ]
+          },
+          "verificationMethod": {
+            "type": "string",
+            "enum": [
+              "STANDARD",
+              "TELEGRAM"
+            ]
+          },
+          "testsRandomCount": {
+            "type": "number",
+            "nullable": true
+          },
+          "localizedNames": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalizedNameDto"
+            }
+          },
+          "localizedAddresses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalizedNameDto"
+            }
+          },
+          "localizedDescriptionsMarked": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalizedNameDto"
+            }
+          },
+          "citiesIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "categoriesIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hhVacanciesIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "isHidden": {
+            "type": "boolean"
+          },
+          "isDeleted": {
+            "type": "boolean"
+          },
+          "forStudents": {
+            "type": "boolean"
+          },
+          "isBotEnabled": {
+            "type": "boolean"
+          },
+          "isCombinedInterview": {
+            "type": "boolean"
+          },
+          "isCombinedInterviewAutoSecondStageInvitation": {
+            "type": "boolean"
+          },
+          "isResponseFormEnabled": {
+            "type": "boolean"
+          },
+          "isAnonymousInterview": {
+            "type": "boolean"
+          },
+          "isResumeRequestEnabled": {
+            "type": "boolean"
+          },
+          "isResumeRequired": {
+            "type": "boolean"
+          },
+          "isRequireIin": {
+            "type": "boolean"
+          },
+          "isResponseFormRefillAllowed": {
+            "type": "boolean"
+          },
+          "withoutScoring": {
+            "type": "boolean"
+          },
+          "isInterviewTimeRestricted": {
+            "type": "boolean"
+          },
+          "isTestResultsShownToCandidate": {
+            "type": "boolean"
+          },
+          "audioInterviewRequireResume": {
+            "type": "boolean"
+          },
+          "responses": {
+            "type": "number"
+          },
+          "views": {
+            "type": "number"
+          },
+          "waitingResponsesCount": {
+            "type": "number"
+          },
+          "responsesWithWaitingCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "createdAt",
+          "updatedAt",
+          "id",
+          "name",
+          "address",
+          "schedule",
+          "employment",
+          "status",
+          "experience",
+          "salaryType",
+          "vacancyIdNumber",
+          "currencyCode",
+          "type",
+          "responses"
+        ]
+      },
+      "VacanciesPaginateResultDto": {
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaginatedVacancysDto"
+            }
+          },
+          "totalDocs": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "totalPages": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pagingCounter": {
+            "type": "number"
+          },
+          "hasPrevPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          },
+          "prevPage": {
+            "type": "number",
+            "nullable": true
+          },
+          "nextPage": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "docs",
+          "totalDocs",
+          "limit",
+          "totalPages",
+          "page"
+        ]
+      },
+      "CategoriesPaginateResultDto": {
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoriesResponseDto"
+            }
+          },
+          "totalDocs": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "totalPages": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pagingCounter": {
+            "type": "number"
+          },
+          "hasPrevPage": {
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          },
+          "prevPage": {
+            "type": "number",
+            "nullable": true
+          },
+          "nextPage": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "docs",
+          "totalDocs",
+          "limit",
+          "totalPages",
+          "page"
+        ]
+      },
+      "DCitiesPaginateResultDto": {
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DCityPaginatedDto"
+            }
+          },
+          "totalDocs": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "totalPages": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "docs",
+          "totalDocs",
+          "limit",
+          "totalPages",
+          "page"
+        ]
+      },
+      "DVacancyCategoriesPaginateResultDto": {
+        "type": "object",
+        "properties": {
+          "docs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DVacancyCategoryPaginatedDto"
+            }
+          },
+          "totalDocs": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "totalPages": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "docs",
+          "totalDocs",
+          "limit",
+          "totalPages",
+          "page"
+        ]
+      },
+      "MockError": {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "statusCode",
+          "message"
+        ]
+      },
+      "QuickResponseRequestObserved": {
+        "type": "object",
+        "properties": {
+          "vacancyId": {
+            "type": "string"
+          },
+          "firstname": {
+            "type": "string"
+          },
+          "lastname": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "utm_source": {
+            "type": "string",
+            "nullable": true
+          },
+          "utm_campaign": {
+            "type": "string",
+            "nullable": true
+          },
+          "utm_custom": {
+            "type": "string",
+            "nullable": true
+          },
+          "ur": {
+            "type": "string",
+            "nullable": true
+          },
+          "eventSourceUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "responseFormFieldsAnswers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "answer"
+              ]
+            }
+          }
+        },
+        "required": [
+          "vacancyId",
+          "firstname",
+          "lastname",
+          "phone",
+          "responseFormFieldsAnswers"
+        ]
+      },
+      "QuickResponseMockResult": {
+        "type": "object",
+        "properties": {
+          "mock": {
+            "type": "boolean"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "responseId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mock",
+          "success",
+          "responseId"
+        ]
+      }
+    }
+  }
+}

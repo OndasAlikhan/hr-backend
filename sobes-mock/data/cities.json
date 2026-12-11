@@ -1,0 +1,505 @@
+[
+  {
+    "id": "629856c3d77b67970227dbff",
+    "_id": "629856c3d77b67970227dbff",
+    "name": "Алматы",
+    "localizedNames": {
+      "ru": "Алматы",
+      "kk": "Алматы",
+      "en": "Almaty"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "629856c3d77b67970227dc00",
+    "_id": "629856c3d77b67970227dc00",
+    "name": "Астана",
+    "localizedNames": {
+      "ru": "Астана",
+      "kk": "Астана",
+      "en": "Astana"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "629856c3d77b67970227dc01",
+    "_id": "629856c3d77b67970227dc01",
+    "name": "Шымкент",
+    "localizedNames": {
+      "ru": "Шымкент",
+      "kk": "Шымкент",
+      "en": "Shymkent"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "6ab26263cb204287313e0efc",
+    "_id": "6ab26263cb204287313e0efc",
+    "name": " Бозшаколь",
+    "localizedNames": {
+      "ru": " Бозшаколь",
+      "kk": "Бозшакөл",
+      "en": "Bozshakol"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "6a35292a6c9c5666d307f219",
+    "_id": "6a35292a6c9c5666d307f219",
+    "name": "Абай",
+    "localizedNames": {
+      "ru": "Абай",
+      "kk": "Абай",
+      "en": "Abay"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "629856c3d77b67970227db85",
+    "_id": "629856c3d77b67970227db85",
+    "name": "Жезказган",
+    "localizedNames": {
+      "ru": "Жезказган"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "629856c3d77b67970227dba9",
+    "_id": "629856c3d77b67970227dba9",
+    "name": "Костанай",
+    "localizedNames": {
+      "ru": "Костанай"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "68f20a135b46c76a99a6fc07",
+    "_id": "68f20a135b46c76a99a6fc07",
+    "name": "Алматы - в офисе, в других города - удаленно",
+    "localizedNames": {
+      "ru": "Алматы - в офисе, в других города - удаленно"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "629856c3d77b67970227dbcc",
+    "_id": "629856c3d77b67970227dbcc",
+    "name": "Петропавловск",
+    "localizedNames": {
+      "ru": "Петропавловск"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "629856c3d77b67970227db7f",
+    "_id": "629856c3d77b67970227db7f",
+    "name": "Усть-Каменогорск",
+    "localizedNames": {
+      "ru": "Усть-Каменогорск"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "629856c3d77b67970227dbfb",
+    "_id": "629856c3d77b67970227dbfb",
+    "name": "Павлодар",
+    "localizedNames": {
+      "ru": "Павлодар"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "62d682aec315f141b1e778c5",
+    "_id": "62d682aec315f141b1e778c5",
+    "name": "Тараз",
+    "localizedNames": {
+      "ru": "Тараз"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "629856c3d77b67970227db7e",
+    "_id": "629856c3d77b67970227db7e",
+    "name": "Семей",
+    "localizedNames": {
+      "ru": "Семей"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "629856c3d77b67970227db86",
+    "_id": "629856c3d77b67970227db86",
+    "name": "Караганда",
+    "localizedNames": {
+      "ru": "Караганда"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "62d921b15b66ef0124aafbdc",
+    "_id": "62d921b15b66ef0124aafbdc",
+    "name": "Актобе",
+    "localizedNames": {
+      "ru": "Актобе"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "62d9215dc315f141b1e7c779",
+    "_id": "62d9215dc315f141b1e7c779",
+    "name": "Талдыкорган",
+    "localizedNames": {
+      "ru": "Талдыкорган"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "629856c2d77b67970227db5e",
+    "_id": "629856c2d77b67970227db5e",
+    "name": "Уральск",
+    "localizedNames": {
+      "ru": "Уральск"
+    },
+    "regionId": "629856c2d77b67970227db3c",
+    "region": {
+      "id": "629856c2d77b67970227db3c",
+      "_id": "629856c2d77b67970227db3c",
+      "name": "Казахстан",
+      "countryCode": "KZ",
+      "phoneCode": "+7",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "localizedNames": {
+        "ru": "Казахстан",
+        "kk": "Қазақстан",
+        "en": "Kazakhstan"
+      }
+    },
+    "isDeleted": false,
+    "longitude": null,
+    "latitude": null,
+    "zoom": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  }
+]

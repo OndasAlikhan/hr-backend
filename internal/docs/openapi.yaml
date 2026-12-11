@@ -1,12 +1,22 @@
 openapi: 3.0.3
 info:
-  title: hr-backend
+  title: hr-backend blog API
   version: 1.0.0
+  description: >
+    Публичный API блога и API админки для ролей author и super-admin.
+    Админские маршруты требуют заголовок Authorization: Bearer <token>.
 servers:
   - url: /
+
+tags:
+  - name: public
+  - name: admin-articles
+  - name: admin-authors
+
 paths:
   /health:
     get:
+      tags: [public]
       summary: Health check
       responses:
         '200':
@@ -16,166 +26,525 @@ paths:
               schema:
                 type: object
                 properties:
-                  status:
-                    type: string
-  /api/v1/users:
+                  status: { type: string }
+
+  /articles:
     get:
-      summary: List users
+      tags: [public]
+      summary: Список опубликованных статей
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
       responses:
         '200':
           description: OK
           content:
             application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/User'
+              schema: { $ref: '#/components/schemas/PagePublicArticleSummary' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '500': { $ref: '#/components/responses/Internal' }
+
+  /articles/{slug}:
+    get:
+      tags: [public]
+      summary: Опубликованная статья по slug
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicArticle' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/Internal' }
+
+  /authors/{id}:
+    get:
+      tags: [public]
+      summary: Публичный профиль автора
+      parameters:
+        - $ref: '#/components/parameters/AuthorId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthorProfile' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/Internal' }
+
+  /authors/{id}/articles:
+    get:
+      tags: [public]
+      summary: Опубликованные статьи автора
+      parameters:
+        - $ref: '#/components/parameters/AuthorId'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PagePublicArticleSummary' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/Internal' }
+
+  /admin/articles:
+    get:
+      tags: [admin-articles]
+      summary: Список статей в админке
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - { name: status, in: query, required: false, schema: { $ref: '#/components/schemas/ArticleStatus' } }
+        - { name: author_id, in: query, required: false, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PageAdminArticleSummary' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '500': { $ref: '#/components/responses/Internal' }
     post:
-      summary: Create user
+      tags: [admin-articles]
+      summary: Создать статью (черновик)
+      security: [{ bearerAuth: [] }]
       requestBody:
         required: true
         content:
           application/json:
-            schema:
-              $ref: '#/components/schemas/UserInput'
+            schema: { $ref: '#/components/schemas/CreateArticleRequest' }
       responses:
         '201':
           description: Created
+          headers:
+            Location:
+              schema: { type: string }
           content:
             application/json:
-              schema:
-                type: object
-                properties:
-                  id:
-                    type: integer
-                    format: int64
-        '400':
-          description: Bad request
-        '500':
-          description: Internal error
-  /api/v1/articles:
+              schema: { $ref: '#/components/schemas/AdminArticle' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '415': { $ref: '#/components/responses/UnsupportedMediaType' }
+        '422': { $ref: '#/components/responses/Validation' }
+        '500': { $ref: '#/components/responses/Internal' }
+
+  /admin/articles/{id}:
     get:
-      summary: List articles
+      tags: [admin-articles]
+      summary: Статья в админке по ID
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/ArticleId'
       responses:
         '200':
           description: OK
           content:
             application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Article'
+              schema: { $ref: '#/components/schemas/AdminArticle' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/Internal' }
+    patch:
+      tags: [admin-articles]
+      summary: Редактировать статью
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/ArticleId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateArticleRequest' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminArticle' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '415': { $ref: '#/components/responses/UnsupportedMediaType' }
+        '422': { $ref: '#/components/responses/Validation' }
+        '500': { $ref: '#/components/responses/Internal' }
+
+  /admin/articles/{id}/publish:
     post:
-      summary: Create article
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/ArticleInput'
-      responses:
-        '201':
-          description: Created
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  id:
-                    type: integer
-                    format: int64
-        '400':
-          description: Bad request
-  /api/v1/articles/{id}:
-    parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-    get:
-      summary: Get article
+      tags: [admin-articles]
+      summary: Опубликовать статью
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/ArticleId'
       responses:
         '200':
           description: OK
           content:
             application/json:
-              schema:
-                $ref: '#/components/schemas/Article'
-        '404':
-          description: Not found
-    put:
-      summary: Update article
+              schema: { $ref: '#/components/schemas/AdminArticle' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '500': { $ref: '#/components/responses/Internal' }
+
+  /admin/articles/{id}/unpublish:
+    post:
+      tags: [admin-articles]
+      summary: Снять статью с публикации
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/ArticleId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminArticle' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '500': { $ref: '#/components/responses/Internal' }
+
+  /admin/articles/{id}/archive:
+    post:
+      tags: [admin-articles]
+      summary: Архивировать статью
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/ArticleId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminArticle' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/Internal' }
+
+  /admin/authors/me:
+    get:
+      tags: [admin-authors]
+      summary: Свой профиль (создаётся при отсутствии)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthorProfile' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '500': { $ref: '#/components/responses/Internal' }
+    patch:
+      tags: [admin-authors]
+      summary: Обновить свой профиль
+      security: [{ bearerAuth: [] }]
       requestBody:
         required: true
         content:
           application/json:
-            schema:
-              $ref: '#/components/schemas/ArticleInput'
+            schema: { $ref: '#/components/schemas/UpdateProfileRequest' }
       responses:
-        '204':
-          description: No content
-        '400':
-          description: Bad request
-        '404':
-          description: Not found
-    delete:
-      summary: Delete article
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthorProfile' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '415': { $ref: '#/components/responses/UnsupportedMediaType' }
+        '422': { $ref: '#/components/responses/Validation' }
+        '500': { $ref: '#/components/responses/Internal' }
+
+  /admin/authors:
+    get:
+      tags: [admin-authors]
+      summary: Список авторов (super-admin)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
       responses:
-        '204':
-          description: No content
-        '404':
-          description: Not found
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PageAuthorSummary' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '500': { $ref: '#/components/responses/Internal' }
+
+  /admin/authors/{id}:
+    get:
+      tags: [admin-authors]
+      summary: Профиль автора по ID (super-admin)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/AuthorId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthorProfile' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/Internal' }
+    patch:
+      tags: [admin-authors]
+      summary: Обновить профиль автора (super-admin)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/AuthorId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateProfileRequest' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthorProfile' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '415': { $ref: '#/components/responses/UnsupportedMediaType' }
+        '422': { $ref: '#/components/responses/Validation' }
+        '500': { $ref: '#/components/responses/Internal' }
+
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    Page:
+      name: page
+      in: query
+      required: false
+      schema: { type: integer, minimum: 1, default: 1 }
+    PageSize:
+      name: page_size
+      in: query
+      required: false
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    AuthorId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    ArticleId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+
+  responses:
+    BadRequest:
+      description: Некорректный запрос
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    Unauthorized:
+      description: Не авторизован
+      headers:
+        WWW-Authenticate:
+          schema: { type: string }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    Forbidden:
+      description: Нет прав
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    NotFound:
+      description: Не найдено
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    Conflict:
+      description: Недопустимый переход статуса
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    UnsupportedMediaType:
+      description: Неподдерживаемый тип содержимого
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    Validation:
+      description: Ошибка валидации
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    Internal:
+      description: Внутренняя ошибка
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+
   schemas:
-    User:
+    ArticleStatus:
+      type: string
+      enum: [DRAFT, PUBLISHED, UNPUBLISHED, ARCHIVED]
+
+    AuthorSummary:
       type: object
+      required: [id, full_name, avatar_url, position]
       properties:
-        id:
-          type: integer
-          format: int64
-        name:
-          type: string
-        email:
-          type: string
-        created_at:
-          type: string
-          format: date-time
-    UserInput:
+        id: { type: string, format: uuid }
+        full_name: { type: string, nullable: true }
+        avatar_url: { type: string, nullable: true }
+        position: { type: string, nullable: true }
+
+    AuthorProfile:
+      allOf:
+        - $ref: '#/components/schemas/AuthorSummary'
+        - type: object
+          required: [bio]
+          properties:
+            bio: { type: string, nullable: true }
+
+    PublicArticleSummary:
       type: object
-      required:
-        - name
-        - email
+      required: [id, slug, title, cover_url, published_at, author]
       properties:
-        name:
-          type: string
-        email:
-          type: string
-          format: email
-    Article:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        title: { type: string }
+        cover_url: { type: string, nullable: true }
+        published_at: { type: string, format: date-time }
+        author: { $ref: '#/components/schemas/AuthorSummary' }
+
+    PublicArticle:
+      allOf:
+        - $ref: '#/components/schemas/PublicArticleSummary'
+        - type: object
+          required: [content]
+          properties:
+            content: { type: string }
+
+    AdminArticleSummary:
       type: object
+      required: [id, author_id, slug, title, cover_url, status, created_at, updated_at, published_at, archived_at]
       properties:
-        id:
-          type: integer
-          format: int64
-        title:
-          type: string
-        content:
-          type: string
-        created_at:
-          type: string
-          format: date-time
-        updated_at:
-          type: string
-          format: date-time
-    ArticleInput:
+        id: { type: string, format: uuid }
+        author_id: { type: string, format: uuid }
+        slug: { type: string }
+        title: { type: string }
+        cover_url: { type: string, nullable: true }
+        status: { $ref: '#/components/schemas/ArticleStatus' }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        published_at: { type: string, format: date-time, nullable: true }
+        archived_at: { type: string, format: date-time, nullable: true }
+
+    AdminArticle:
+      allOf:
+        - $ref: '#/components/schemas/AdminArticleSummary'
+        - type: object
+          required: [content]
+          properties:
+            content: { type: string }
+
+    CreateArticleRequest:
       type: object
-      required:
-        - title
-        - content
+      required: [title, content]
       properties:
-        title:
-          type: string
-        content:
-          type: string
+        title: { type: string, minLength: 1 }
+        content: { type: string, minLength: 1 }
+        cover_url: { type: string, nullable: true }
+
+    UpdateArticleRequest:
+      type: object
+      minProperties: 1
+      properties:
+        title: { type: string, minLength: 1 }
+        content: { type: string, minLength: 1 }
+        cover_url: { type: string, nullable: true }
+
+    UpdateProfileRequest:
+      type: object
+      minProperties: 1
+      properties:
+        full_name: { type: string, nullable: true }
+        avatar_url: { type: string, nullable: true }
+        position: { type: string, nullable: true }
+        bio: { type: string, nullable: true }
+
+    Page:
+      type: object
+      required: [items, page, page_size, total]
+      properties:
+        items: { type: array, items: {} }
+        page: { type: integer }
+        page_size: { type: integer }
+        total: { type: integer }
+
+    PagePublicArticleSummary:
+      allOf:
+        - $ref: '#/components/schemas/Page'
+        - type: object
+          properties:
+            items:
+              type: array
+              items: { $ref: '#/components/schemas/PublicArticleSummary' }
+
+    PageAdminArticleSummary:
+      allOf:
+        - $ref: '#/components/schemas/Page'
+        - type: object
+          properties:
+            items:
+              type: array
+              items: { $ref: '#/components/schemas/AdminArticleSummary' }
+
+    PageAuthorSummary:
+      allOf:
+        - $ref: '#/components/schemas/Page'
+        - type: object
+          properties:
+            items:
+              type: array
+              items: { $ref: '#/components/schemas/AuthorSummary' }
+
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }

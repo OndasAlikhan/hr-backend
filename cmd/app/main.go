@@ -15,8 +15,8 @@ import (
 	"github.com/pressly/goose/v3"
 
 	"hr-backend/internal/adapter"
+	"hr-backend/internal/auth"
 	"hr-backend/internal/config"
-	"hr-backend/internal/cron"
 	"hr-backend/internal/handlers"
 	"hr-backend/internal/usecase"
 	"hr-backend/migrations"
@@ -38,13 +38,9 @@ func main() {
 	userRepo := adapter.NewUserRepo(db)
 	articleRepo := adapter.NewArticleRepo(db)
 	uc := usecase.New(userRepo, articleRepo)
-	h := handlers.New(uc)
 
-	cr := cron.New(uc)
-	if err := cr.Start(cfg.CronSpec); err != nil {
-		log.Fatalf("start cron: %v", err)
-	}
-	defer cr.Stop()
+	authn := auth.NewAuthenticator(buildValidator(cfg), cfg.KeycloakClientID)
+	h := handlers.New(uc, authn)
 
 	srv := &http.Server{
 		Addr:    ":" + cfg.HTTPPort,
@@ -52,7 +48,7 @@ func main() {
 	}
 
 	go func() {
-		log.Printf("http server listening on :%s", cfg.HTTPPort)
+		log.Printf("http server listening on :%s (auth mode: %s)", cfg.HTTPPort, cfg.AuthMode)
 		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			log.Fatalf("http server: %v", err)
 		}
@@ -68,6 +64,13 @@ func main() {
 		log.Fatalf("shutdown: %v", err)
 	}
 	log.Println("server stopped")
+}
+
+func buildValidator(cfg config.Config) auth.Validator {
+	if cfg.AuthMode == "production" {
+		return auth.NewProductionValidator(cfg.KeycloakJWKSURL)
+	}
+	return auth.DemoValidator{}
 }
 
 func runMigrations(db *sqlx.DB) error {

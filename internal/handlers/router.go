@@ -1,6 +1,10 @@
 package handlers
 
-import "github.com/gin-gonic/gin"
+import (
+	"github.com/gin-gonic/gin"
+
+	"hr-backend/internal/domain"
+)
 
 func (h *Handler) Router() *gin.Engine {
 	r := gin.New()
@@ -10,16 +14,28 @@ func (h *Handler) Router() *gin.Engine {
 	r.GET("/swagger", h.swaggerUI)
 	r.GET("/openapi.yaml", h.openAPISpec)
 
-	api := r.Group("/api/v1")
-	{
-		api.POST("/users", h.createUser)
-		api.GET("/users", h.listUsers)
+	r.GET("/articles", h.listPublicArticles)
+	r.GET("/articles/:slug", h.getPublicArticle)
+	r.GET("/authors/:id", h.getPublicAuthor)
+	r.GET("/authors/:id/articles", h.listPublicAuthorArticles)
 
-		api.POST("/articles", h.createArticle)
-		api.GET("/articles", h.listArticles)
-		api.GET("/articles/:id", h.getArticle)
-		api.PUT("/articles/:id", h.updateArticle)
-		api.DELETE("/articles/:id", h.deleteArticle)
+	both := []domain.Role{domain.RoleAuthor, domain.RoleSuperAdmin}
+
+	admin := r.Group("/admin", h.authMiddleware())
+	{
+		admin.GET("/articles", h.requireRole(both...), h.listAdminArticles)
+		admin.POST("/articles", h.requireRole(both...), h.createArticle)
+		admin.GET("/articles/:id", h.requireRole(both...), h.getAdminArticle)
+		admin.PATCH("/articles/:id", h.requireRole(both...), h.updateArticle)
+		admin.POST("/articles/:id/publish", h.requireRole(both...), h.publishArticle)
+		admin.POST("/articles/:id/unpublish", h.requireRole(both...), h.unpublishArticle)
+		admin.POST("/articles/:id/archive", h.requireRole(both...), h.archiveArticle)
+
+		admin.GET("/authors/me", h.requireRole(both...), h.getMyProfile)
+		admin.PATCH("/authors/me", h.requireRole(both...), h.updateMyProfile)
+		admin.GET("/authors", h.requireRole(domain.RoleSuperAdmin), h.listAuthors)
+		admin.GET("/authors/:id", h.requireRole(domain.RoleSuperAdmin), h.getAuthor)
+		admin.PATCH("/authors/:id", h.requireRole(domain.RoleSuperAdmin), h.updateAuthor)
 	}
 
 	return r

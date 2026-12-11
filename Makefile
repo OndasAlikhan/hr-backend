@@ -1,4 +1,4 @@
-.PHONY: up down logs build migrate-create tidy generate test
+.PHONY: up down logs build migrate-create tidy generate swagger test
 
 up:
 	docker compose up --build -d
@@ -20,6 +20,9 @@ tidy:
 
 generate:
 	go generate ./...
+
+swagger:
+	go run github.com/swaggo/swag/cmd/swag@latest init -g cmd/app/main.go -o internal/docs --outputTypes yaml --parseDependency --parseInternal
 
 test: generate
 	go test ./...

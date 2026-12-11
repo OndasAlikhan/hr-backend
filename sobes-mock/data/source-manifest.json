@@ -1,0 +1,89 @@
+{
+  "exportedAt": "2026-12-10T17:21:21.015Z",
+  "companyId": "69478609c65ce20f4d88d30b",
+  "buildId": "E76QGmdAHp5S-0l9At52J",
+  "totalDocs": 155,
+  "totalPages": 11,
+  "collected": 155,
+  "complete": true,
+  "pages": [
+    {
+      "page": 1,
+      "count": 15
+    },
+    {
+      "page": 2,
+      "count": 15
+    },
+    {
+      "page": 3,
+      "count": 15
+    },
+    {
+      "page": 4,
+      "count": 15
+    },
+    {
+      "page": 5,
+      "count": 15
+    },
+    {
+      "page": 6,
+      "count": 15
+    },
+    {
+      "page": 7,
+      "count": 15
+    },
+    {
+      "page": 8,
+      "count": 15
+    },
+    {
+      "page": 9,
+      "count": 15
+    },
+    {
+      "page": 10,
+      "count": 15
+    },
+    {
+      "page": 11,
+      "count": 5
+    }
+  ],
+  "errors": [],
+  "imported": 155,
+  "uniqueIds": 155,
+  "countsByType": {
+    "RESPONSE_FORM": 109,
+    "INTERVIEW_AND_TESTS": 29,
+    "AI_CHAT_BOT": 17
+  },
+  "countsByCity": {
+    "Алматы": 90,
+    "Астана": 21,
+    "Жезказган": 1,
+    "Костанай": 8,
+    "Алматы - в офисе, в других города - удаленно": 1,
+    "Шымкент": 5,
+    "Петропавловск": 1,
+    "Усть-Каменогорск": 7,
+    "Павлодар": 5,
+    "Тараз": 6,
+    "Семей": 3,
+    "Караганда": 4,
+    "Актобе": 1,
+    "Талдыкорган": 1,
+    "Уральск": 1
+  },
+  "countsByCurrency": {
+    "KZT": 143,
+    "RUB": 12
+  },
+  "withSalary": 18,
+  "withProfessionalMetatags": 94,
+  "cityDictionaryRows": 17,
+  "source": "sobes_tele2_all_vacancies.json",
+  "notes": "Public catalogue snapshot, not verified HR wire response; mock-only service fields synthetic; Quill sanitized."
+}

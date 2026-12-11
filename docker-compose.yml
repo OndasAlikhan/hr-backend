@@ -23,7 +23,9 @@ services:
     environment:
       HTTP_PORT: "8080"
       POSTGRES_DSN: "postgres://postgres:postgres@db:5432/hr?sslmode=disable"
-      CRON_SPEC: "@every 1m"
+      AUTH_MODE: "demo"
+      KEYCLOAK_CLIENT_ID: "blog-admin"
+      KEYCLOAK_JWKS_URL: ""
     ports:
       - "8080:8080"
 
