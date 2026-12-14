@@ -27,3 +27,14 @@ type ArticleRepository interface {
 	ListPublishedByAuthor(ctx context.Context, authorID string, limit, offset int) ([]domain.ArticleWithAuthor, int, error)
 	ListAdmin(ctx context.Context, f domain.ArticleFilter) ([]domain.Article, int, error)
 }
+
+//go:generate moq -rm -out vacancy_repository_mock.go . VacancyRepository
+type VacancyRepository interface {
+	SaveSync(ctx context.Context, vacancies []domain.Vacancy) (domain.SyncResult, error)
+	List(ctx context.Context, limit, offset int) ([]domain.Vacancy, int, error)
+}
+
+//go:generate moq -rm -out sobes_client_mock.go . SobesClient
+type SobesClient interface {
+	FetchVacancies(ctx context.Context) ([]domain.Vacancy, error)
+}

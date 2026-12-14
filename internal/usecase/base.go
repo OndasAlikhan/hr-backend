@@ -10,10 +10,17 @@ import (
 type UseCase struct {
 	userRepo    UserRepository
 	articleRepo ArticleRepository
+	vacancyRepo VacancyRepository
+	sobesClient SobesClient
 }
 
-func New(userRepo UserRepository, articleRepo ArticleRepository) *UseCase {
-	return &UseCase{userRepo: userRepo, articleRepo: articleRepo}
+func New(userRepo UserRepository, articleRepo ArticleRepository, vacancyRepo VacancyRepository, sobesClient SobesClient) *UseCase {
+	return &UseCase{
+		userRepo:    userRepo,
+		articleRepo: articleRepo,
+		vacancyRepo: vacancyRepo,
+		sobesClient: sobesClient,
+	}
 }
 
 // getProfile returns the profile linked to the principal. found is false when

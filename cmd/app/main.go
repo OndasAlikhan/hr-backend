@@ -15,8 +15,10 @@ import (
 	"github.com/pressly/goose/v3"
 
 	"hr-backend/internal/adapter"
+	"hr-backend/internal/adapter/sobes"
 	"hr-backend/internal/auth"
 	"hr-backend/internal/config"
+	"hr-backend/internal/cron"
 	"hr-backend/internal/handlers"
 	"hr-backend/internal/usecase"
 	"hr-backend/migrations"
@@ -37,10 +39,21 @@ func main() {
 
 	userRepo := adapter.NewUserRepo(db)
 	articleRepo := adapter.NewArticleRepo(db)
-	uc := usecase.New(userRepo, articleRepo)
+	vacancyRepo := adapter.NewVacancyRepo(db)
+	sobesClient := sobes.NewClient(cfg.SobesBaseURL, cfg.SobesToken)
+	uc := usecase.New(userRepo, articleRepo, vacancyRepo, sobesClient)
 
 	authn := auth.NewAuthenticator(buildValidator(cfg), cfg.KeycloakClientID)
 	h := handlers.New(uc, authn)
+
+	syncInterval, err := time.ParseDuration(cfg.SobesSyncInterval)
+	if err != nil || syncInterval <= 0 {
+		log.Printf("invalid SOBES_SYNC_INTERVAL %q, falling back to 24h", cfg.SobesSyncInterval)
+		syncInterval = 24 * time.Hour
+	}
+	scheduler := cron.New(uc, syncInterval)
+	scheduler.Start()
+	defer scheduler.Stop()
 
 	srv := &http.Server{
 		Addr:    ":" + cfg.HTTPPort,

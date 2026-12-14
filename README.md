@@ -7,15 +7,18 @@
 ## Структура
 
 ```
-cmd/app            точка входа, сборка зависимостей, graceful shutdown
-internal/domain    доменные модели, роли, ошибки
-internal/auth      разбор JWT, валидаторы (demo/production), authenticator
-internal/adapter   repo на sqlx
-internal/usecase   бизнес-логика (base.go + port.go + article.go + author.go)
-internal/handlers  gin-хендлеры, middleware, роуты в router.go
-internal/docs      openapi.yaml, вшит через go:embed
-internal/config    чтение env
-migrations         sql-миграции (goose), вшиты через go:embed
+cmd/app                точка входа, сборка зависимостей, graceful shutdown
+internal/domain        доменные модели, роли, ошибки
+internal/auth          разбор JWT, валидаторы (demo/production), authenticator
+internal/adapter       repo на sqlx
+internal/adapter/sobes HTTP-клиент к Sobes (моку)
+internal/usecase       бизнес-логика (base.go + port.go + article.go + author.go + vacancy.go)
+internal/handlers      gin-хендлеры, middleware, роуты в router.go
+internal/cron          планировщик джобы синка вакансий (time.Ticker)
+internal/docs          openapi.yaml, вшит через go:embed
+internal/config        чтение env
+migrations             sql-миграции (goose), вшиты через go:embed
+sobes-mock             локальный имитатор Sobes (python), поднимается в compose
 ```
 
 ## Запуск
@@ -74,9 +77,29 @@ PATCH /admin/authors/me
 GET   /admin/authors               ?page&page_size
 GET   /admin/authors/{id}
 PATCH /admin/authors/{id}
+GET   /admin/vacancies             ?page&page_size   список сохранённых вакансий
+POST  /admin/vacancies/sync        ручной запуск синка с Sobes
 ```
 
 Служебные: `GET /health`, `GET /swagger`, `GET /openapi.yaml`.
+
+## Синк вакансий с Sobes
+
+Джоба раз в `SOBES_SYNC_INTERVAL` (по умолчанию `24h`) забирает вакансии с
+Sobes (`GET /hr/vacancies`, Bearer) и сохраняет в таблицу `vacancies`.
+Один прогон выполняется при старте приложения.
+
+Логика синка (атомарно, в одной транзакции):
+
+- Sobes недоступен (не-2xx или сетевая ошибка) → ничего не меняем, данные остаются.
+- Новая вакансия → вставляем (`local_status=ACTIVE`).
+- Вакансия изменилась (по `content_hash` от канонизированного payload) → обновляем.
+- Вакансии нет в выдаче → `local_status=ARCHIVED` + `archived_at`.
+- Архивированная вернулась в выдачу → реактивируется.
+- Успешный, но **пустой** ответ (0 вакансий) → архивацию пропускаем (защита от стирания всего набора).
+
+Ручной запуск: `POST /admin/vacancies/sync` (роль `super-admin`) — возвращает
+`{fetched, created, updated, unchanged, archived}`. Если Sobes недоступен — `502`.
 
 ## Разработка
 
@@ -101,3 +124,6 @@ make migrate-create name=add_foo  # создать новую goose-миграц
 | `AUTH_MODE`          | `demo`                                                           | `demo` или `production`                    |
 | `KEYCLOAK_CLIENT_ID` | `blog-admin`                                                     | client в `resource_access` для ролей       |
 | `KEYCLOAK_JWKS_URL`  | (пусто)                                                          | URL JWKS Keycloak для `production`-режима   |
+| `SOBES_BASE_URL`     | `http://localhost:4010`                                          | базовый URL Sobes (мока)                    |
+| `SOBES_TOKEN`        | `mock-token`                                                     | Bearer-токен для Sobes                      |
+| `SOBES_SYNC_INTERVAL`| `24h`                                                           | период синка вакансий (Go-duration)         |

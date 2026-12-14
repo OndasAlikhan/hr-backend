@@ -37,6 +37,9 @@ type UseCase interface {
 	UpdateMyProfile(ctx context.Context, p domain.Principal, patch usecase.ProfilePatch) (domain.User, error)
 	ListAuthors(ctx context.Context, limit, offset int) ([]domain.User, int, error)
 	UpdateAuthorByID(ctx context.Context, id string, patch usecase.ProfilePatch) (domain.User, error)
+
+	SyncVacancies(ctx context.Context) (domain.SyncResult, error)
+	ListVacancies(ctx context.Context, limit, offset int) ([]domain.Vacancy, int, error)
 }
 
 type Handler struct {
@@ -75,6 +78,7 @@ var (
 	errNotFound         = &apiError{http.StatusNotFound, "NOT_FOUND", "resource not found"}
 	errConflict         = &apiError{http.StatusConflict, "INVALID_STATUS_TRANSITION", "status transition not allowed"}
 	errUnsupportedMedia = &apiError{http.StatusUnsupportedMediaType, "UNSUPPORTED_MEDIA_TYPE", "Content-Type must be application/json"}
+	errUpstream         = &apiError{http.StatusBadGateway, "UPSTREAM_UNAVAILABLE", "upstream service unavailable"}
 	errInternal         = &apiError{http.StatusInternalServerError, "INTERNAL_ERROR", "internal server error"}
 )
 
@@ -101,6 +105,8 @@ func mapDomainError(err error) *apiError {
 		return errForbidden
 	case errors.Is(err, domain.ErrInvalidStatusTransition):
 		return errConflict
+	case errors.Is(err, domain.ErrUpstreamUnavailable):
+		return errUpstream
 	default:
 		log.Printf("internal error: %v", err)
 		return errInternal

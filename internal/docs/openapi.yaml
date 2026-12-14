@@ -12,6 +12,7 @@ tags:
   - name: public
   - name: admin-articles
   - name: admin-authors
+  - name: admin-vacancies
 
 paths:
   /health:
@@ -339,6 +340,41 @@ paths:
         '422': { $ref: '#/components/responses/Validation' }
         '500': { $ref: '#/components/responses/Internal' }
 
+  /admin/vacancies:
+    get:
+      tags: [admin-vacancies]
+      summary: Список сохранённых вакансий (super-admin)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PageVacancy' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '500': { $ref: '#/components/responses/Internal' }
+
+  /admin/vacancies/sync:
+    post:
+      tags: [admin-vacancies]
+      summary: Ручной запуск синка вакансий с Sobes (super-admin)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SyncResult' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '502': { $ref: '#/components/responses/BadGateway' }
+        '500': { $ref: '#/components/responses/Internal' }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -404,6 +440,11 @@ components:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
     Validation:
       description: Ошибка валидации
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    BadGateway:
+      description: Источник (Sobes) недоступен
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
@@ -537,6 +578,49 @@ components:
             items:
               type: array
               items: { $ref: '#/components/schemas/AuthorSummary' }
+
+    SyncResult:
+      type: object
+      required: [fetched, created, updated, unchanged, archived]
+      properties:
+        fetched: { type: integer }
+        created: { type: integer }
+        updated: { type: integer }
+        unchanged: { type: integer }
+        archived: { type: integer }
+
+    Vacancy:
+      type: object
+      required: [id, sobes_id, name, local_status, synced_at, created_at, updated_at]
+      properties:
+        id: { type: string, format: uuid }
+        sobes_id: { type: string }
+        vacancy_id_number: { type: integer, nullable: true }
+        name: { type: string }
+        source_status: { type: string, nullable: true }
+        city: { type: string, nullable: true }
+        salary_min: { type: integer, nullable: true }
+        salary_max: { type: integer, nullable: true }
+        currency_code: { type: string, nullable: true }
+        schedule: { type: string, nullable: true }
+        employment: { type: string, nullable: true }
+        experience: { type: string, nullable: true }
+        type: { type: string, nullable: true }
+        published_at: { type: string, format: date-time, nullable: true }
+        local_status: { type: string, enum: [ACTIVE, ARCHIVED] }
+        synced_at: { type: string, format: date-time }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        archived_at: { type: string, format: date-time, nullable: true }
+
+    PageVacancy:
+      allOf:
+        - $ref: '#/components/schemas/Page'
+        - type: object
+          properties:
+            items:
+              type: array
+              items: { $ref: '#/components/schemas/Vacancy' }
 
     ErrorResponse:
       type: object

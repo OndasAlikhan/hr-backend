@@ -15,17 +15,30 @@ services:
       timeout: 5s
       retries: 5
 
+  sobes-mock:
+    build: ./sobes-mock
+    environment:
+      PORT: "4010"
+      MOCK_TOKEN: "mock-token"
+    ports:
+      - "4010:4010"
+
   app:
     build: .
     depends_on:
       db:
         condition: service_healthy
+      sobes-mock:
+        condition: service_started
     environment:
       HTTP_PORT: "8080"
       POSTGRES_DSN: "postgres://postgres:postgres@db:5432/hr?sslmode=disable"
       AUTH_MODE: "demo"
       KEYCLOAK_CLIENT_ID: "blog-admin"
       KEYCLOAK_JWKS_URL: ""
+      SOBES_BASE_URL: "http://sobes-mock:4010"
+      SOBES_TOKEN: "mock-token"
+      SOBES_SYNC_INTERVAL: "24h"
     ports:
       - "8080:8080"
 

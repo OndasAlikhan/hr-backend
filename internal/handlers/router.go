@@ -36,6 +36,9 @@ func (h *Handler) Router() *gin.Engine {
 		admin.GET("/authors", h.requireRole(domain.RoleSuperAdmin), h.listAuthors)
 		admin.GET("/authors/:id", h.requireRole(domain.RoleSuperAdmin), h.getAuthor)
 		admin.PATCH("/authors/:id", h.requireRole(domain.RoleSuperAdmin), h.updateAuthor)
+
+		admin.POST("/vacancies/sync", h.requireRole(domain.RoleSuperAdmin), h.syncVacancies)
+		admin.GET("/vacancies", h.requireRole(domain.RoleSuperAdmin), h.listVacancies)
 	}
 
 	return r
